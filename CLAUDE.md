@@ -81,7 +81,7 @@ avant publication.
 Chromium est disponible pour vérifier une modification avant publication :
 
 ```
-/opt/pw-browsers/chromium-1194/chrome-linux/chrome --headless --no-sandbox \
+/opt/pw-browsers/chromium --headless --no-sandbox \
   --hide-scrollbars --window-size=1280,3000 \
   --screenshot=/tmp/rendu.png "file:///home/user/solidarite/marie-noelle/index.html"
 ```
