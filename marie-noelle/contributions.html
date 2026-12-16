@@ -374,6 +374,33 @@
           { globalLabel: 'Dose 8', csvTag: 'Dose 2', objectif: 1600000, dateRange: 'À définir' },
           { globalLabel: 'Dose 9', csvTag: 'Dose 3', objectif: 1600000, dateRange: 'À définir' }
         ]
+      },
+      {
+        id: 'phase4',
+        label: 'Phase 4',
+        badge: '✅ Terminée',
+        csvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQdytpoJVMydK-cs_qn8jJdKFg-TdkH_Q2I4w08jYy2eRGQst-0G6MwJPRpBhQaoI2Sejo5mbd-ba10/pub?gid=2039195236&single=true&output=csv',
+        note: `✅ <strong>Collecte terminée — objectif dépassé.</strong>
+               Cette collecte ne portait pas sur une dose : les doses 7 à 11 sont
+               prises en charge par le Conseil de Santé, mais cette prise en charge
+               couvre <em>les doses et rien d'autre</em>. Restaient à la charge de
+               Marie Noëlle les frais de son examen de contrôle, un mois après la
+               9ème dose, et ses médicaments contre les céphalées — un symptôme
+               direct de l'acromégalie.
+               <br><br>🙏 L'objectif de 150 000 FCFA a été atteint en deux jours,
+               les 9 et 10 décembre 2026, et dépassé : <strong>165 000 FCFA</strong>
+               réunis, intégralement par la Promo 2009.`,
+        objectifGlobal: 150000,
+        dateLimiteGlobal: '10/12/2026',
+        // Le calcul de report cumulé ne s'applique pas ici : la phase ne
+        // comporte qu'un seul objectif, sans dose suivante vers laquelle
+        // reporter. L'indicateur « Reste à transférer » est masqué faute de
+        // valeur de `restitutions` établie — voir CLAUDE.md.
+        restitutions: [0],
+        afficherRestitution: false,
+        doses: [
+          { globalLabel: 'Frais de contrôle + anti-douleurs', csvTag: 'Ctrl + anti-douleur', objectif: 150000, dateRange: '09/12/2026 au 10/12/2026' }
+        ]
       }
     ];
 
@@ -398,14 +425,21 @@
     }
 
     function skeletonHTML(phase) {
-      // Une phase dont la collecte est close (`note`) n'affiche ni objectif ni
-      // « reste à collecter » : ces chiffres n'ont plus de sens et induiraient
-      // les visiteurs en erreur. Seule l'explication est présentée.
-      if (phase.note) {
+      // Une phase sans source de données mais porteuse d'une `note` n'affiche
+      // ni objectif ni « reste à collecter » : ces chiffres n'ont plus de sens
+      // et induiraient les visiteurs en erreur. Seule l'explication est
+      // présentée. Une phase qui a des données affiche sa note EN PLUS des
+      // chiffres, en tête de l'onglet.
+      if (phase.note && !phase.csvUrl) {
         return `<div class="empty-note good" id="empty-note-${phase.id}">${phase.note}</div>`;
       }
 
-      let html = `
+      let html = '';
+      if (phase.note) {
+        html += `<div class="empty-note good" id="empty-note-${phase.id}">${phase.note}</div>`;
+      }
+
+      html += `
         <div class="indicators">
           <div class="indicator"><span>🎯 Objectif (Global)</span><strong id="objectif-${phase.id}">${formatNumber(phase.objectifGlobal)} FCFA</strong></div>
           <div class="indicator"><span>💰 Total reçu (Promo 2009)</span><strong id="totalRecu-${phase.id}">0 FCFA</strong></div>
@@ -414,7 +448,7 @@
         </div>
         <div class="indicators">
           <div class="indicator"><span>💰 Autres contrib. (Famille & Autres ami/es)</span><strong id="totalAutre-${phase.id}">0 FCFA</strong></div>
-          <div class="indicator"><span>💰 Reste à transférer</span><strong id="aRestituer-${phase.id}">0 FCFA</strong></div>
+          ${phase.afficherRestitution === false ? '' : `<div class="indicator"><span>💰 Reste à transférer</span><strong id="aRestituer-${phase.id}">0 FCFA</strong></div>`}
         </div>
         <div class="global-progress">
           <h3>📈 Progression globale de la phase</h3>
