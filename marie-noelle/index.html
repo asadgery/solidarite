@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Solidarité Marie Noëlle - Le traitement a repris</title>
+    <title>Solidarité Marie Noëlle - La rechute est enrayée</title>
     <link rel="icon" type="image/png" href="../icocollecte.png">
-    <meta property="og:title" content="Solidarité Marie Noëlle - Le traitement a repris, 9 doses administrées" />
-    <meta property="og:description" content="La prise en charge du Conseil de Santé s'est concrétisée : les 5 doses ont été reçues le 30 septembre 2026 et le traitement a repris le jour même. 9 doses administrées à ce jour.">
+    <meta property="og:title" content="Solidarité Marie Noëlle - La rechute est enrayée, meilleur résultat obtenu" />
+    <meta property="og:description" content="Analyse du 12 décembre 2026 : IGF-1 redescendu à 553,70 ng/ml, le meilleur résultat depuis le début du traitement. La rechute de l'été est enrayée, sur les deux marqueurs.">
     <meta property="og:image" content="https://raw.githubusercontent.com/asadgery/solidarite/main/qr_code_wave_1200.jpg" />
     <meta property="og:url" content="https://asadgery.github.io/solidarite/marie-noelle/" />
     <style>
@@ -458,15 +458,24 @@
         }
         
         /* FRISE IGF-1 (4 POINTS) */
+        /* Flex plutôt que grid : en grid, chaque flèche occupait une colonne
+           de même largeur qu'une mesure, et la frise passait à la ligne dès
+           le 5ème point. En flex, les flèches ne prennent que leur largeur. */
         .timeline-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-            gap: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 10px;
             margin-top: 30px;
-            align-items: center;
         }
 
-        .timeline-point { text-align: center; }
+        .timeline-point { text-align: center; flex: 0 1 105px; }
+
+        /* Les flèches ne prennent que leur largeur, et sont calées sur la
+           hauteur du chiffre : alignées au centre, elles se décalaient sous
+           les repères (« Pic de la rechute »), qui rallongent leur cellule. */
+        .timeline-point.arrow-cell { flex: 0 0 auto; padding-top: 26px; }
 
         .timeline-date {
             font-size: 0.85em;
@@ -600,6 +609,11 @@
             margin-bottom: 20px;
         }
         
+        @media (max-width: 600px) {
+            .timeline-point.arrow-cell { display: none; }
+            .timeline-point { flex: 0 0 100%; }
+        }
+
         @media (max-width: 968px) {
             .sidebar { transform: translateX(-100%); }
             .sidebar.active { transform: translateX(0); }
@@ -671,16 +685,16 @@
     <div class="main-wrapper">
         <!-- BANNIÈRE ÉTAT GLOBAL -->
         <div class="success-banner">
-            <h2>✅ Le traitement a repris — 9 doses administrées à ce jour</h2>
-            <p>🏛️ Les 5 doses prises en charge ont été reçues le 30 septembre 2026 · doses 7, 8 et 9 administrées dans les délais · 2 doses en réserve</p>
+            <h2>📉 La rechute est enrayée — meilleur résultat depuis le début</h2>
+            <p>Analyse du 12 décembre 2026 · IGF-1 : 674,70 → <strong>553,70 ng/ml</strong> · GH : 61,10 → <strong>45,13 mUI/L</strong> · 9 doses administrées</p>
         </div>
 
         <!-- HERO -->
         <div class="hero">
             <div class="hero-content">
                 <div class="hero-icon">🩺</div>
-                <h1>LE TRAITEMENT A REPRIS</h1>
-                <div class="subtitle">La prise en charge du Conseil de Santé s'est concrétisée : les 5 doses ont été reçues le 30 septembre 2026 et le traitement a repris le jour même, dans le strict respect du délai de 3 semaines</div>
+                <h1>LA RECHUTE EST ENRAYÉE</h1>
+                <div class="subtitle">Trois doses administrées à 3 semaines d'intervalle exactement, et le taux repart à la baisse : à 553,70 ng/ml, l'IGF-1 passe sous son meilleur niveau jamais atteint. Les deux marqueurs reculent.</div>
 
                 <!-- RÉSULTATS MÉDICAUX -->
                 <div class="results-box">
@@ -691,16 +705,15 @@
                             <div class="timeline-value low">1 069</div>
                             <div class="result-label">ng/ml</div>
                         </div>
-                        <div class="timeline-point">
+                        <div class="timeline-point arrow-cell">
                             <div class="arrow-down" style="font-size: 2em;">→</div>
                         </div>
                         <div class="timeline-point">
                             <div class="timeline-date">Mars 2026</div>
-                            <div class="timeline-value best">593</div>
+                            <div class="timeline-value best">593,3</div>
                             <div class="result-label">ng/ml</div>
-                            <div class="timeline-tag best">Meilleur résultat</div>
                         </div>
-                        <div class="timeline-point">
+                        <div class="timeline-point arrow-cell">
                             <div class="arrow-down" style="font-size: 2em;">→</div>
                         </div>
                         <div class="timeline-point">
@@ -708,28 +721,38 @@
                             <div class="timeline-value rising">624,9</div>
                             <div class="result-label">ng/ml</div>
                         </div>
-                        <div class="timeline-point">
+                        <div class="timeline-point arrow-cell">
                             <div class="arrow-down" style="font-size: 2em;">→</div>
                         </div>
                         <div class="timeline-point">
                             <div class="timeline-date">Août 2026</div>
                             <div class="timeline-value alert">674,7</div>
                             <div class="result-label">ng/ml</div>
-                            <div class="timeline-tag alert">Avant la reprise</div>
+                            <div class="timeline-tag alert">Pic de la rechute</div>
+                        </div>
+                        <div class="timeline-point arrow-cell">
+                            <div class="arrow-down" style="font-size: 2em;">→</div>
+                        </div>
+                        <div class="timeline-point">
+                            <div class="timeline-date">Déc. 2026</div>
+                            <div class="timeline-value best">553,7</div>
+                            <div class="result-label">ng/ml</div>
+                            <div class="timeline-tag best">Meilleur résultat</div>
                         </div>
                     </div>
                     <p style="margin-top: 30px; font-size: 1.3em; color: #2d3748; font-weight: 600;">
-                        🎯 Objectif final : &lt; 240 ng/ml
+                        🎯 Objectif final : &lt; 240 ng/ml — il reste 313,70 ng/ml à parcourir
                     </p>
                     <div class="gh-note">
-                        📈 <strong>Second marqueur confirmé :</strong> l'hormone de croissance (GH) suit la même tendance, passée de <strong>47,43 à 61,10 mUI/L</strong> entre les deux dernières analyses. Deux analyses consécutives, deux marqueurs — l'interruption du traitement entraîne une régression réelle et mesurable, confirmée médicalement et non plus seulement redoutée.
+                        📉 <strong>Les deux marqueurs reculent.</strong> L'hormone de croissance (GH) suit la même trajectoire que l'IGF-1 : remontée à <strong>61,10 mUI/L</strong> en août pendant l'interruption, elle redescend à <strong>45,13 mUI/L</strong> le 12 décembre — soit une baisse de 26 %, sous sa valeur de juin (47,43). La rechute n'est pas seulement stoppée : elle est effacée, sur les deux marqueurs à la fois.
+                        <br><br>Les deux restent cependant au-dessus des normes (GH : 0,40 à 29,60 mUI/L ; IGF-1 : 73 à 243 ng/ml pour son âge). Le traitement doit se poursuivre.
                     </div>
                     <div class="gh-note" style="border-left-color: #667eea; background: #667eea15; margin-top: 15px;">
-                        ⏱️ <strong>Pourquoi cette rechute ?</strong> Le protocole médical impose un délai strict de 3 semaines entre chaque dose. Faute de moyens suffisants réunis à temps, ce délai n'a pas toujours pu être respecté entre les dernières doses — un facteur qui explique vraisemblablement cette remontée. Chaque financement obtenu <em>à temps</em> compte directement pour l'efficacité du traitement.
+                        ⏱️ <strong>Ce que ces résultats démontrent.</strong> Le protocole impose un délai strict de 3 semaines entre les doses. Quand ce délai n'a pas pu être tenu, faute de moyens réunis à temps, le taux est reparti à la hausse — deux analyses l'avaient confirmé. Depuis que les doses sont données à l'heure, il redescend, et plus bas qu'il n'était jamais allé. Le lien entre la régularité du traitement et son efficacité n'est plus une hypothèse : il est mesuré, dans les deux sens.
                     </div>
                     <div class="gh-note" style="border-left-color: #56ab2f; background: #56ab2f15; margin-top: 15px;">
-                        🔬 <strong>Prochain point de mesure.</strong> Depuis la reprise du 30 septembre 2026, les doses 7, 8 et 9 ont été administrées à trois semaines d'intervalle exactement : le délai a cette fois été tenu de bout en bout. Un examen de contrôle était programmé le <strong>8 décembre 2026</strong>, un mois après la 9ème dose, comme le prévoit le protocole après chaque série de 3 doses. Ses résultats diront si la rechute a été enrayée — ils seront publiés ici dès réception.
-                        <br><br>La prise en charge du Conseil de Santé couvre <em>les doses, et rien d'autre</em> : les frais de cet examen et les médicaments contre les céphalées restaient à la charge de Marie Noëlle. Ils ont été réunis les 9 et 10 décembre 2026 par une collecte dédiée de la Promo 2009 — <strong>165 000 FCFA</strong> pour un objectif de 150 000. Le détail est consultable sur la page <a href="contributions.html" style="color:#2d7a0f;font-weight:700;">Suivi des contributions</a>, onglet Phase 4.
+                        🔬 <strong>L'examen de contrôle a eu lieu.</strong> Les doses 7, 8 et 9 ont été administrées les 30/09, 21/10 et 11/11/2026, à trois semaines d'intervalle exactement. L'examen prévu un mois après la série a été réalisé le <strong>12 décembre 2026</strong> et ses résultats édités le 15 décembre : <strong>IGF-1 à 553,70 ng/ml</strong> (72,53 nmol/L) et <strong>GH à 45,13 mUI/L</strong> (15,03 ng/ml).
+                        <br><br>La prise en charge du Conseil de Santé couvre <em>les doses, et rien d'autre</em> : les frais de cet examen et les médicaments contre les céphalées restaient à la charge de Marie Noëlle. Ils ont été réunis les 9 et 10 décembre 2026 par une collecte dédiée de la Promo 2009 — <strong>165 000 FCFA</strong> pour un objectif de 150 000. C'est cette collecte qui a permis de faire l'examen. Le détail est consultable sur la page <a href="contributions.html" style="color:#2d7a0f;font-weight:700;">Suivi des contributions</a>, onglet Phase 4.
                     </div>
                 </div>
 
@@ -763,7 +786,7 @@
                     <ul>
                         <li>3 nouvelles doses (Somatuline LP 120) — doses 7, 8 et 9 — <strong>administrées</strong></li>
                         <li>Délai de 3 semaines entre chaque dose : <strong>respecté</strong> (30/09, 21/10 et 11/11/2026)</li>
-                        <li>Examen de contrôle un mois après la 3ème dose de la série, programmé le 08/12/2026 — résultats attendus</li>
+                        <li>Examen de contrôle un mois après la 3ème dose de la série : <strong>réalisé le 12/12/2026</strong>, résultats reçus le 15/12</li>
                         <li>Objectif inchangé : ramener le taux d'IGF-1 sous 240 ng/ml</li>
                         <li>2 doses (10 et 11) restent disponibles au titre de la prise en charge</li>
                     </ul>
@@ -828,7 +851,7 @@
                     <div style="margin-top: 40px; font-size: 1.15em; line-height: 1.7;">
                         <p>L'appel aux dons lancé fin août pour les doses 7 à 9 <strong>n'a plus lieu d'être</strong> : ces doses, et deux de plus, ont été prises en charge.</p>
                         <p style="margin-top: 15px;">✅ <strong>La prise en charge est concrétisée.</strong> Les 5 doses ont été remises le 30 septembre 2026 et le traitement a repris le jour même, après plus de trois mois d'interruption. Les doses 7, 8 et 9 ont été administrées à trois semaines d'intervalle, comme le protocole l'exige ; les doses 10 et 11 restent en réserve.</p>
-                        <p style="margin-top: 15px;">🔬 Un examen de contrôle était programmé le <strong>8 décembre 2026</strong>, un mois après la 9ème dose. Ses résultats orienteront la suite du traitement et seront publiés ici.</p>
+                        <p style="margin-top: 15px;">🔬 L'examen de contrôle a été réalisé le <strong>12 décembre 2026</strong> : l'IGF-1 est redescendu à <strong>553,70 ng/ml</strong>, son meilleur niveau depuis le début du traitement. Ces résultats orienteront la planification des doses 10 et 11.</p>
                     </div>
                 </div>
 
