@@ -392,6 +392,9 @@
                <br><br>🙏 L'objectif de 150 000 FCFA a été atteint en deux jours,
                les 9 et 10 décembre 2026, et dépassé : <strong>165 000 FCFA</strong>
                réunis, intégralement par la Promo 2009.
+               <br><br>💸 <strong>La totalité a été remise à Marie Noëlle le
+               10 décembre 2026</strong>, le jour même de la clôture. Rien ne
+               reste à transférer.
                <br><br>📉 <strong>Cette collecte a porté ses fruits.</strong> L'examen a
                été réalisé le 12 décembre : l'IGF-1 est redescendu à
                <strong>553,70 ng/ml</strong>, contre 674,70 en août — le meilleur
@@ -401,10 +404,9 @@
         dateLimiteGlobal: '10/12/2026',
         // Le calcul de report cumulé ne s'applique pas ici : la phase ne
         // comporte qu'un seul objectif, sans dose suivante vers laquelle
-        // reporter. L'indicateur « Reste à transférer » est masqué faute de
-        // valeur de `restitutions` établie — voir CLAUDE.md.
-        restitutions: [0],
-        afficherRestitution: false,
+        // reporter. La totalité du montant collecté a été remise à la
+        // bénéficiaire le 10/12/2026 : « Reste à transférer » affiche donc 0.
+        restitutions: [165000],
         doses: [
           { globalLabel: 'Frais de contrôle + anti-douleurs', csvTag: 'Ctrl + anti-douleur', objectif: 150000, dateRange: '09/12/2026 au 10/12/2026' }
         ]
