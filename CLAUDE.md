@@ -63,6 +63,32 @@ cette configuration.
   (une confusion avec l'avance fournisseur a déjà causé une erreur).
 - Le chargement des CSV prend quelques secondes : ce n'est pas un bug.
 
+## Graphe des marqueurs IGF-1 / GH
+
+Le bloc `<figure class="marqueurs-figure">` présent dans `index.html` et
+`sprint-2.html` est **généré**, jamais édité à la main :
+
+```
+python3 marie-noelle/outils/graphe-marqueurs.py
+```
+
+Le script réécrit le bloc dans les deux pages (il est idempotent). Pour
+ajouter un résultat d'analyse, ajouter la ligne `(date, valeur)` dans
+`IGF` et/ou `GH` en tête du script et le relancer.
+
+Règle de fond : **aucune valeur chiffrée n'apparaît sur les tracés** et
+les échelles sont sans graduation. Les valeurs ne servent qu'au calcul
+des coordonnées ; les seuils sont rendus par la bande verte « zone
+normale », bornée par l'intervalle de référence du laboratoire.
+
+Les libellés `PIC DE LA RECHUTE` (rouge `#f5576c`) et `MEILLEUR RÉSULTAT`
+(vert `#56ab2f`) se déduisent automatiquement des constantes `PIC` et
+`MEILLEUR`.
+
+Titres et légende sont en HTML, hors du SVG : sur téléphone les textes du
+SVG sont grossis par media query, et un interligne exprimé en unités du
+`viewBox` ne suivrait pas.
+
 ## Vigilance sur les chiffres
 
 Les montants sont **dupliqués en texte libre** sur plusieurs pages, sans
